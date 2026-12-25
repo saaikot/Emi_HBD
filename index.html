@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Emi — 29 December</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson-dark: #28060E;
+      --crimson: #5E0C1F;
+      --gold: #D4AF7A;
+      --gold-light: #F3DFB6;
+      --cream: #FFF8F0;
+      --ink: #262220;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--crimson-dark); color: var(--cream); overflow-x: hidden; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      width: min(1140px, 94vw); z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 22px; border-radius: 999px;
+      background: rgba(40, 6, 14, 0.58);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 122, 0.38);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.32);
+    }
+    .nav-brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--cream); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, #FFF7E8, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-date { font-family: 'Caveat', cursive; font-size: 1.15rem; color: var(--gold-light); }
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+    .nav-links a { text-decoration: none; color: rgba(255,248,240,0.88); font-size: 0.82rem; font-weight: 500; padding: 7px 13px; border-radius: 999px; transition: 0.25s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--crimson-dark); background: linear-gradient(135deg, #F3DFB6, #D4AF7A); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .music-pill { background: rgba(212,175,122,0.16); border: 1px solid rgba(212,175,122,0.5); color: var(--gold-light); border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .music-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .music-pill.playing .music-dot { background: #FF9EB0; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.6);opacity:.4} }
+    .menu-toggle { display: none; background: transparent; border: 1px solid rgba(212,175,122,0.45); color: var(--gold-light); width: 36px; height: 36px; border-radius: 50%; font-size: 1.15rem; cursor: pointer; place-items: center; }
+    .mobile-drawer { display: none; position: fixed; top: 82px; left: 50%; transform: translateX(-50%); width: 92vw; background: rgba(40,6,14,0.94); backdrop-filter: blur(18px); border: 1px solid rgba(212,175,122,0.35); border-radius: 20px; padding: 14px; z-index: 99; flex-direction: column; gap: 6px; }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { text-decoration: none; color: var(--cream); padding: 10px 14px; border-radius: 12px; font-size: 0.9rem; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; width: 100%; min-height: 100vh;
+      background: radial-gradient(circle at 20% 35%, rgba(120,22,42,0.45), transparent 50%), linear-gradient(125deg, #21040B 0%, #3A0814 55%, #28060E 100%);
+      display: flex; align-items: center; overflow: hidden;
+      padding: 104px clamp(20px, 5vw, 72px) 64px;
+    }
+    .hero-right-photo { position: absolute; top: 0; right: 0; height: 100%; width: min(62vw, 760px); z-index: 1; pointer-events: none; }
+    .hero-right-photo img {
+      width: 100%; height: 100%; object-fit: contain; object-position: right bottom; display: block;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, #000 42%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, #000 42%, #000 100%);
+    }
+    .hero-blend-overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to right, #21040B 0%, rgba(33,4,11,0.94) 36%, rgba(40,6,14,0.35) 58%, transparent 78%), linear-gradient(to top, rgba(33,4,11,0.72) 0%, transparent 22%); }
+    #heroParticles { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    .hero-content { position: relative; z-index: 4; max-width: 600px; text-align: left; }
+    .hero-kicker { display: inline-block; font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-light); padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(243,223,182,0.42); background: rgba(40,6,14,0.52); margin-bottom: 18px; }
+    .hero-wish-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5.4rem); font-weight: 800; line-height: 0.98; background: linear-gradient(135deg, #FFFDF7, #F3DFB6, #D4AF7A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.45)); }
+    .hero-wish-name { font-family: 'Caveat', cursive; font-size: clamp(2.6rem, 6vw, 4.4rem); color: #FFD6DE; text-shadow: 0 6px 20px rgba(0,0,0,0.5); margin: 4px 0 16px; }
+    .hero-wish-sub { max-width: 500px; margin-bottom: 28px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.18rem, 2.2vw, 1.48rem); line-height: 1.55; color: rgba(255,248,240,0.94); }
+    .hero-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: linear-gradient(135deg, #F3DFB6, #D4AF7A); color: var(--crimson-dark); font-weight: 600; font-size: 0.9rem; padding: 13px 28px; border-radius: 999px; }
+
+    /* ===== CALENDAR & ARC ===== */
+    .birthday-arc-section { background: linear-gradient(145deg, #F6F1EC, #ECE7E2); color: var(--ink); padding: 84px 20px; }
+    .arc-container { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 44px; align-items: center; }
+    .arc-left { text-align: center; padding: 16px; }
+    .arc-eyebrow { font-size: 0.76rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--crimson); font-weight: 600; margin-bottom: 10px; }
+    .golu-title { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.05; color: var(--crimson-dark); margin-bottom: 6px; }
+    .golu-sub { font-family: 'Caveat', cursive; font-size: clamp(2rem, 4vw, 2.8rem); color: #A82843; margin-bottom: 14px; }
+    .golu-note { max-width: 420px; margin: 0 auto 28px; font-size: 0.94rem; line-height: 1.68; color: #5C524E; }
+    .dec-calendar { max-width: 390px; margin: 0 auto; background: #FFFDFB; border-radius: 22px; padding: 24px 22px; border: 1.5px solid rgba(212,175,122,0.55); box-shadow: 0 18px 42px rgba(45,25,28,0.1); }
+    .cal-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed rgba(212,175,122,0.55); padding-bottom: 12px; margin-bottom: 14px; }
+    .cal-month { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 700; color: var(--crimson-dark); }
+    .cal-year { font-size: 0.85rem; letter-spacing: 0.16em; color: #A82843; font-weight: 600; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 0.86rem; }
+    .cal-day-head { font-size: 0.7rem; font-weight: 700; color: #8A7A74; padding-bottom: 6px; }
+    .cal-date { height: 36px; display: grid; place-items: center; border-radius: 50%; color: #3D3330; font-weight: 500; }
+    .cal-date.birthday { background: linear-gradient(135deg, #9E1B32, #5E0C1F); color: #FFF8F0; font-weight: 700; box-shadow: 0 0 0 5px rgba(158,27,50,0.18); }
+    .cal-footer-note { margin-top: 14px; font-family: 'Caveat', cursive; font-size: 1.35rem; color: #A82843; }
+    .arc-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 12px; }
+    .arc-photo { border-radius: 18px; overflow: hidden; background: #fff; padding: 6px; box-shadow: 0 16px 34px rgba(40,24,24,0.14); border: 1px solid rgba(212,175,122,0.45); transition: transform 0.35s ease; }
+    .arc-photo img { width: 100%; height: 210px; object-fit: cover; border-radius: 13px; display: block; }
+    .arc-photo:nth-child(1){transform:rotate(-6deg) translateY(10px)} .arc-photo:nth-child(2){transform:rotate(4deg) translateY(-12px)}
+    .arc-photo:nth-child(3){transform:rotate(-4deg) translateX(-10px)} .arc-photo:nth-child(4){transform:rotate(6deg) translateX(8px)}
+    .arc-photo:nth-child(5){transform:rotate(-3deg) translateY(4px)} .arc-photo:nth-child(6){transform:rotate(5deg) translateY(-8px)}
+    .arc-photo:hover { transform: rotate(0) scale(1.05); z-index: 10; }
+
+    /* ===== BORDERLESS COLLAGE + EMOTIONAL PARAGRAPH + LILIES ===== */
+    .feelings-section {
+      position: relative; overflow: hidden;
+      background: radial-gradient(circle at 12% 18%, rgba(235,192,198,0.45), transparent 42%), radial-gradient(circle at 88% 82%, rgba(234,214,184,0.48), transparent 45%), linear-gradient(155deg, #FDF6F3, #F8EBE8 55%, #F5EFE6);
+      color: var(--ink); padding: 96px 24px;
+    }
+    .lily-corner { position: absolute; width: clamp(160px, 22vw, 260px); pointer-events: none; z-index: 1; opacity: 0.72; }
+    .lily-tl { top: -18px; left: -18px; }
+    .lily-br { bottom: -18px; right: -18px; transform: rotate(180deg); }
+    .feelings-inner { position: relative; z-index: 3; max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center; }
+    .scatter-collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; background: transparent; padding: 0; border: none; }
+    .sc-img { border-radius: 10px; overflow: hidden; height: 165px; box-shadow: 0 12px 26px rgba(72,38,42,0.16); transition: transform 0.35s ease; }
+    .sc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sc-img:nth-child(1){transform:rotate(-6deg) translate(4px,6px)} .sc-img:nth-child(2){transform:rotate(4deg) translateY(-10px)}
+    .sc-img:nth-child(3){transform:rotate(-4deg) translate(-4px,8px)} .sc-img:nth-child(4){transform:rotate(5deg) translateX(6px)}
+    .sc-img:nth-child(5){transform:rotate(-3deg) scale(1.06);z-index:2} .sc-img:nth-child(6){transform:rotate(6deg) translate(-6px,-4px)}
+    .sc-img:nth-child(7){transform:rotate(-5deg) translateY(-6px)} .sc-img:nth-child(8){transform:rotate(3deg) translateY(8px)}
+    .sc-img:nth-child(9){transform:rotate(-4deg) translate(4px,-4px)}
+    .sc-img:hover { transform: rotate(0) scale(1.08); z-index: 10; }
+    .feelings-text { padding: 12px 6px; }
+    .feelings-kicker { font-size: 0.76rem; letter-spacing: 0.24em; text-transform: uppercase; color: #9E4A59; font-weight: 600; margin-bottom: 10px; }
+    .feelings-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.15; color: #3D1F24; margin-bottom: 18px; }
+    .feelings-body { font-family: 'Cormorant Garamond', serif; font-size: 1.28rem; line-height: 1.85; color: #4D383B; }
+    .feelings-body p { margin-bottom: 16px; }
+    .feelings-sign { font-family: 'Caveat', cursive; font-size: 1.75rem; color: #9E4A59; margin-top: 10px; }
+
+    /* ===== PART 2: CRIMSON & GOLD ===== */
+    .crimson-section {
+      position: relative; overflow: hidden;
+      background: radial-gradient(circle at 0% 10%, rgba(168,28,56,0.28), transparent 40%), radial-gradient(circle at 100% 90%, rgba(212,175,122,0.22), transparent 42%), linear-gradient(160deg, #3D0712, #5A0C1E 50%, #2C050D);
+      color: var(--cream); padding: 96px 24px; border-top: 2px solid var(--gold);
+    }
+    .crimson-floral { position: absolute; width: clamp(140px, 18vw, 220px); opacity: 0.28; pointer-events: none; z-index: 1; }
+    .crimson-floral.left { left: -24px; top: 80px; }
+    .crimson-floral.right { right: -24px; bottom: 80px; transform: scaleX(-1); }
+    .crimson-inner { position: relative; z-index: 3; max-width: 1060px; margin: 0 auto; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 56px; }
+    .sec-kicker { font-size: 0.76rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 4.5vw, 3.2rem); background: linear-gradient(135deg, #FFFDF7, #F3DFB6, #D4AF7A); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 12px; }
+    .sec-sub { font-size: 0.96rem; line-height: 1.72; color: rgba(255,240,232,0.85); }
+    .crimson-row { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; margin-bottom: 58px; }
+    .crimson-row:last-child { margin-bottom: 0; }
+    .crimson-row.reverse { grid-template-columns: 1.1fr 0.9fr; }
+    .crimson-row.reverse .gold-frame { order: 2; }
+    .gold-frame { padding: 8px; border: 2px solid var(--gold); outline: 1px solid rgba(243,223,182,0.55); outline-offset: -12px; border-radius: 14px; background: rgba(40,6,14,0.65); box-shadow: 0 22px 48px rgba(0,0,0,0.42); transition: transform 0.35s ease; }
+    .gold-frame:hover { transform: translateY(-6px); }
+    .gold-frame img { width: 100%; height: 430px; object-fit: cover; border-radius: 8px; display: block; }
+    .crimson-num { font-family: 'Caveat', cursive; font-size: 1.5rem; color: var(--gold); margin-bottom: 4px; }
+    .crimson-copy h3 { font-family: 'Playfair Display', serif; font-size: clamp(1.55rem, 3vw, 2.15rem); color: #FFF4E4; margin-bottom: 12px; }
+    .crimson-copy p { font-family: 'Cormorant Garamond', serif; font-size: 1.28rem; line-height: 1.8; color: rgba(255,240,234,0.9); }
+
+    /* ===== PART 3: ROYAL BLUE & NAVY SECTION (Horizontal Staggered Rounded Cards) ===== */
+    .navy-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(212, 175, 122, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(56, 118, 194, 0.35), transparent 44%),
+        linear-gradient(155deg, #09182E, #112C54 52%, #0B203E);
+      color: #F2F6FC;
+      padding: 96px 24px 104px;
+      border-top: 2px solid var(--gold);
+    }
+    .navy-wave {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .navy-wave.top { top: 0; }
+    .navy-wave.bottom { bottom: 0; transform: rotate(180deg); }
+
+    .navy-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Horizontal staggered rounded-rectangle chain matching c12f0aff71615ae36151c11ac2f40d55.jpg rotated horizontally */
+    .stagger-horizontal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 58px 16px 58px;
+      overflow: visible;
+      width: 100%;
+    }
+    .wave-card {
+      position: relative;
+      flex: 1 1 0;
+      max-width: 215px;
+      min-width: 145px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid rgba(243, 223, 182, 0.85);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      background: #0D2240;
+      margin-left: -22px;
+      transition: transform 0.35s ease, z-index 0.1s;
+    }
+    .wave-card:first-child { margin-left: 0; }
+    .wave-card:nth-child(odd) { transform: translateY(-28px); }
+    .wave-card:nth-child(even) { transform: translateY(28px); }
+    .wave-card:hover { transform: translateY(0) scale(1.07); z-index: 15; }
+    .wave-card img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+    .wave-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 12px 12px;
+      background: linear-gradient(to top, rgba(9, 24, 46, 0.92), transparent);
+      text-align: center;
+    }
+    .wave-cap strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      margin-bottom: 2px;
+    }
+    .wave-cap span {
+      font-size: 0.72rem;
+      color: rgba(242, 246, 252, 0.85);
+    }
+
+    .navy-quote {
+      max-width: 680px;
+      margin: 42px auto 0;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.38rem;
+      line-height: 1.7;
+      color: rgba(243, 223, 182, 0.92);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: grid; }
+      .hero { flex-direction: column; text-align: center; justify-content: flex-end; padding-top: 110px; }
+      .hero-content { text-align: center; }
+      .hero-right-photo { width: 100%; opacity: 0.72; }
+      .hero-right-photo img { object-position: center top; -webkit-mask-image: linear-gradient(to top, transparent 8%, #000 50%); mask-image: linear-gradient(to top, transparent 8%, #000 50%); }
+      .hero-blend-overlay { background: linear-gradient(to top, #21040B 12%, rgba(33,4,11,0.55) 60%, rgba(33,4,11,0.35) 100%); }
+      .arc-container, .feelings-inner, .crimson-row, .crimson-row.reverse { grid-template-columns: 1fr; }
+      .crimson-row.reverse .gold-frame { order: 0; }
+      .gold-frame img { height: 360px; }
+      .stagger-horizontal { flex-wrap: wrap; justify-content: center; gap: 16px; padding: 24px 8px 36px; }
+      .wave-card { flex: 0 0 calc(50% - 10px); max-width: 220px; min-width: 0; margin-left: 0; }
+      .wave-card:nth-child(odd), .wave-card:nth-child(even) { transform: none; }
+      .wave-card { flex: 0 0 185px; margin-left: -14px; }
+      .wave-card img { height: 245px; }
+    }
+  
+    /* ===== PART 4: LAVENDER & PURPLE (Borderless Full-Photo Curved Arc) ===== */
+    .lavender-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(216, 198, 240, 0.42), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(167, 139, 204, 0.30), transparent 44%),
+        linear-gradient(155deg, #2D1B3D, #3F2754 48%, #261634);
+      color: #F6F1FA;
+      padding: 84px 24px 96px;
+      border-top: 2px solid rgba(216, 198, 240, 0.45);
+    }
+    .lavender-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .lavender-kicker { color: #DCC8F2 !important; }
+    .lavender-arc-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      align-items: center;
+      gap: 36px;
+      margin-top: 32px;
+    }
+    .lav-title-arc {
+      text-align: center;
+      padding: 28px 16px;
+      border-top: 1px solid rgba(220, 200, 242, 0.45);
+      border-bottom: 1px solid rgba(220, 200, 242, 0.45);
+    }
+    .lav-title-arc .script {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: #E6D5F7;
+      display: block;
+    }
+    .lav-title-arc h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.35rem;
+      color: #FFFFFF;
+      margin: 4px 0 8px;
+    }
+    .lav-title-arc .date {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.24em;
+      font-size: 0.9rem;
+      color: #D5B9F0;
+    }
+    .lav-photos-fan {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .lav-photo-item {
+      border-radius: 18px;
+      overflow: hidden;
+      background: transparent;
+      box-shadow: 0 18px 40px rgba(10, 4, 18, 0.38);
+      transition: transform 0.35s ease;
+    }
+    .lav-photo-item:nth-child(1) { transform: translateY(-18px) rotate(-2deg); }
+    .lav-photo-item:nth-child(2) { transform: translateY(14px); }
+    .lav-photo-item:nth-child(3) { transform: translateY(-18px) rotate(2deg); }
+    .lav-photo-item:hover { transform: translateY(0) scale(1.03); z-index: 5; }
+    .lav-photo-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .lavender-captions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 38px;
+    }
+    .lav-cap-card {
+      background: rgba(246, 241, 250, 0.06);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: center;
+    }
+    .lav-cap-card .num {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #D7BDF2;
+      margin-bottom: 6px;
+    }
+    .lav-cap-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: #FBF7FF;
+      margin-bottom: 6px;
+    }
+    .lav-cap-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.06rem;
+      line-height: 1.55;
+      color: rgba(246, 241, 250, 0.86);
+    }
+    @media (max-width: 900px) {
+      .lavender-arc-layout { grid-template-columns: 1fr; }
+      .lav-photos-fan, .lavender-captions { grid-template-columns: 1fr; }
+      .lav-photo-item:nth-child(1),
+      .lav-photo-item:nth-child(2),
+      .lav-photo-item:nth-child(3) { transform: none; }
+    }
+
+    /* ===== PART 5: SUNSHINE GOLD & GREEN FIELDS ===== */
+    .sunshine-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(235, 194, 82, 0.24), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(98, 138, 86, 0.18), transparent 42%),
+        linear-gradient(160deg, #FCF8EB, #F7EED6 55%, #EEF2E4);
+      color: #2E3423;
+      padding: 88px 24px 100px;
+      border-top: 2px solid #D6A739;
+    }
+    .sunshine-inner {
+      position: relative;
+      z-index: 3;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .sun-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .sun-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #567346;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .sun-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+      color: #2C3320;
+      line-height: 1.15;
+    }
+    .sun-title .highlight {
+      display: inline-block;
+      background: #C9963A;
+      color: #FFFBF0;
+      padding: 2px 18px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .sun-stars {
+      letter-spacing: 0.9em;
+      color: #8E9A74;
+      font-size: 0.85rem;
+      margin-top: 14px;
+    }
+    /* Staggered 2-column interlocking 4-photo grid inspired by ref */
+    .sun-stagger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      max-width: 820px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .sun-card {
+      position: relative;
+      background: transparent;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+    .sun-card:nth-child(2) { margin-top: 44px; }
+    .sun-card:nth-child(3) { margin-top: -18px; }
+    .sun-card:nth-child(4) { margin-top: 26px; }
+    .sun-card:hover { transform: translateY(-6px); }
+    .sun-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 14px 32px rgba(56, 62, 34, 0.16);
+    }
+    .sun-cap {
+      padding: 12px 4px 4px;
+      text-align: left;
+    }
+    .sun-cap strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #3E5432;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .sun-cap span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #4E5240;
+      line-height: 1.45;
+    }
+    .sun-footer-quote {
+      max-width: 620px;
+      margin: 46px auto 0;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      line-height: 1.7;
+      color: #3A422B;
+    }
+    @media (max-width: 720px) {
+      .sun-stagger-grid { grid-template-columns: 1fr; gap: 24px; }
+      .sun-card:nth-child(2),
+      .sun-card:nth-child(3),
+      .sun-card:nth-child(4) { margin-top: 0; }
+    }
+
+
+    /* ===== PART 6: BLUSH PINK & MAGENTA ===== */
+    .blush-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(214, 78, 128, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(244, 174, 198, 0.42), transparent 44%),
+        linear-gradient(155deg, #FFF5F8, #FCE4EC 52%, #F8D3E0);
+      color: #4A182D;
+      padding: 88px 24px 96px;
+      border-top: 2px solid #D96B94;
+    }
+    .blush-inner { max-width: 1120px; margin: 0 auto; position: relative; z-index: 2; }
+    .blush-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+      align-items: start;
+    }
+    .blush-polaroid {
+      background: #FFFDFE;
+      padding: 12px 12px 18px;
+      border-radius: 6px;
+      box-shadow: 0 14px 32px rgba(132, 34, 72, 0.14);
+      transition: transform 0.35s ease;
+    }
+    .blush-polaroid:nth-child(odd) { transform: rotate(-2deg); }
+    .blush-polaroid:nth-child(even) { transform: rotate(2deg) translateY(18px); }
+    .blush-polaroid:hover { transform: rotate(0) translateY(-6px); z-index: 5; }
+    .blush-polaroid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+    .blush-polaroid .cap {
+      padding-top: 12px;
+      text-align: center;
+    }
+    .blush-polaroid .cap strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #8F224F;
+      margin-bottom: 3px;
+    }
+    .blush-polaroid .cap span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #6B3249;
+    }
+
+    /* ===== PART 7: SAGE GREEN & TIMELESS MONOCHROME ===== */
+    .sage-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(143, 166, 140, 0.22), transparent 42%),
+        linear-gradient(155deg, #F3F6F1, #E6ECE3 54%, #F9F8F3);
+      color: #263125;
+      padding: 88px 24px 96px;
+      border-top: 2px solid #8FA68C;
+    }
+    .sage-inner { max-width: 1120px; margin: 0 auto; position: relative; z-index: 2; }
+    .sage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 34px;
+      align-items: start;
+    }
+    .sage-card {
+      background: transparent;
+      transition: transform 0.35s ease;
+    }
+    .sage-card:nth-child(even) { margin-top: 28px; }
+    .sage-card:hover { transform: translateY(-6px); }
+    .sage-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 14px 30px rgba(38, 49, 37, 0.14);
+    }
+    .sage-card.mono img { filter: grayscale(100%) contrast(1.06); }
+    .sage-cap { padding: 12px 4px 0; text-align: center; }
+    .sage-cap strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #364B34;
+      margin-bottom: 3px;
+    }
+    .sage-cap span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #4D594B;
+    }
+
+    /* ===== PART 8: FINAL LETTER + 15-PHOTO HORIZONTAL COLLAGE + CONFETTI ===== */
+    .finale-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(212, 175, 122, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 84%, rgba(122, 24, 52, 0.32), transparent 44%),
+        linear-gradient(160deg, #121726, #1B2136 52%, #180E1A);
+      color: #F4EFE6;
+      padding: 96px 24px 104px;
+      border-top: 2px solid var(--gold);
+    }
+    .finale-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 3; }
+    .letter-box {
+      max-width: 780px;
+      margin: 28px auto 0;
+      padding: 48px 44px;
+      background: rgba(255, 252, 246, 0.05);
+      border: 1px solid rgba(212, 175, 122, 0.38);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .letter-box p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.24rem;
+      line-height: 1.85;
+      color: rgba(247, 241, 230, 0.94);
+      margin-bottom: 20px;
+    }
+    .letter-box p:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      color: var(--gold-light);
+      margin-bottom: 22px;
+    }
+    .letter-box p:last-child { margin-bottom: 0; color: var(--gold-light); font-style: italic; }
+
+    /* Horizontal 15-photo collage (full visible photos, no cropped heads) */
+    .final-collage-head {
+      text-align: center;
+      margin: 72px auto 28px;
+      max-width: 680px;
+    }
+    .final-collage-head h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .final-collage-head p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(244, 239, 230, 0.8);
+    }
+    .final-mosaic-grid {
+      columns: 5 180px;
+      column-gap: 14px;
+      margin: 0 auto;
+    }
+    .final-mosaic-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+      transition: transform 0.3s ease;
+      break-inside: avoid;
+      cursor: pointer;
+    }
+    .final-mosaic-grid img:hover { transform: scale(1.03); }
+
+    .wish-cta-wrap {
+      text-align: center;
+      margin-top: 52px;
+    }
+    .wish-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #D4AF7A, #B98E4E);
+      color: #1A140E;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(212, 175, 122, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .wish-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 36px rgba(212, 175, 122, 0.5); }
+
+    /* Full-screen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 16, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    @media (max-width: 900px) {
+      .blush-grid, .sage-grid { grid-template-columns: repeat(2, 1fr); }
+      .letter-box { padding: 32px 22px; }
+      .final-mosaic-grid { columns: 2 140px; }
+    }
+    @media (max-width: 520px) {
+      .blush-grid, .sage-grid { grid-template-columns: 1fr; }
+      .blush-polaroid:nth-child(odd),
+      .blush-polaroid:nth-child(even),
+      .sage-card:nth-child(even) { transform: none; margin-top: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" aria-label="Primary navigation">
+    <a href="#hero" class="nav-brand"><span class="nav-logo">Emi.</span><span class="nav-date">29 Dec</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#calendar">29 Dec</a></li>
+      <li><a href="#feelings">Memories</a></li>
+      <li><a href="#crimson">Crimson</a></li>
+      <li><a href="#navy">Navy</a></li>
+      <li><a href="#lavender">Lavender</a></li>
+      <li><a href="#sunshine">Sunshine</a></li>
+      <li><a href="#blush">Blush</a></li>
+      <li><a href="#sage">Sage</a></li>
+      <li><a href="#letter" class="active">Letter</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="music-pill" id="musicBtn" type="button"><span class="music-dot"></span><span id="musicLabel">Music</span></button>
+      <button class="menu-toggle" id="menuToggle" type="button">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#hero">Home</a><a href="#calendar">29 December</a><a href="#feelings">Memories</a><a href="#crimson">Crimson &amp; Gold</a><a href="#navy">Royal Blue &amp; Navy</a><a href="#lavender">Lavender &amp; Purple</a><a href="#sunshine">Sunshine &amp; Fields</a><a href="#blush">Blush Pink</a><a href="#sage">Sage &amp; Mono</a><a href="#letter">Birthday Letter</a>
+  </div>
+
+  <audio id="bgm" loop preload="none"><source src="assets/bgm.mp3" type="audio/mpeg" /></audio>
+
+  <header class="hero" id="hero">
+    <div class="hero-right-photo"><img src="images/emi-84.webp" alt="Emi Birthday Portrait" /></div>
+    <div class="hero-blend-overlay"></div>
+    <canvas id="heroParticles"></canvas>
+    <div class="hero-content">
+      <div class="hero-kicker">29 December • Special Birthday Edition</div>
+      <h1 class="hero-wish-title">Happy Birthday</h1>
+      <div class="hero-wish-name">Dearest Emi</div>
+      <p class="hero-wish-sub">“May your life always be surrounded by peace, fearless joy, warm laughter, and the kindness you so effortlessly share with everyone around you.”</p>
+      <a href="#calendar" class="hero-btn">Save the Date ↓</a>
+    </div>
+  </header>
+
+  <section class="birthday-arc-section" id="calendar">
+    <div class="arc-container">
+      <div class="arc-left">
+        <div class="arc-eyebrow">The Special Day • Mark Your Heart</div>
+        <h2 class="golu-title">Happy Birthday</h2>
+        <div class="golu-sub">Golu Molu ✨</div>
+        <p class="golu-note">Of all the days in December, the 29th will always be the brightest one—the day the world got a little louder, warmer, and kinder.</p>
+        <div class="dec-calendar">
+          <div class="cal-header"><span class="cal-month">December</span><span class="cal-year">2026</span></div>
+          <div class="cal-grid">
+            <div class="cal-day-head">S</div><div class="cal-day-head">M</div><div class="cal-day-head">T</div><div class="cal-day-head">W</div><div class="cal-day-head">T</div><div class="cal-day-head">F</div><div class="cal-day-head">S</div>
+            <div></div><div></div>
+            <div class="cal-date">1</div><div class="cal-date">2</div><div class="cal-date">3</div><div class="cal-date">4</div><div class="cal-date">5</div>
+            <div class="cal-date">6</div><div class="cal-date">7</div><div class="cal-date">8</div><div class="cal-date">9</div><div class="cal-date">10</div><div class="cal-date">11</div><div class="cal-date">12</div>
+            <div class="cal-date">13</div><div class="cal-date">14</div><div class="cal-date">15</div><div class="cal-date">16</div><div class="cal-date">17</div><div class="cal-date">18</div><div class="cal-date">19</div>
+            <div class="cal-date">20</div><div class="cal-date">21</div><div class="cal-date">22</div><div class="cal-date">23</div><div class="cal-date">24</div><div class="cal-date">25</div><div class="cal-date">26</div>
+            <div class="cal-date">27</div><div class="cal-date">28</div><div class="cal-date birthday">29</div><div class="cal-date">30</div><div class="cal-date">31</div>
+          </div>
+          <div class="cal-footer-note">29 Dec • Forever a special date</div>
+        </div>
+      </div>
+      <div class="arc-gallery">
+        <div class="arc-photo"><img src="images/emi-15.webp" alt="Emi 1" loading="lazy" /></div>
+        <div class="arc-photo"><img src="images/emi-55.webp" alt="Emi 2" loading="lazy" /></div>
+        <div class="arc-photo"><img src="images/emi-35.webp" alt="Emi 3" loading="lazy" /></div>
+        <div class="arc-photo"><img src="images/emi-19.webp" alt="Emi 4" loading="lazy" /></div>
+        <div class="arc-photo"><img src="images/emi-80.webp" alt="Emi 5" loading="lazy" /></div>
+        <div class="arc-photo"><img src="images/emi-46.webp" alt="Emi 6" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feelings-section" id="feelings">
+    <svg class="lily-corner lily-tl" viewBox="0 0 220 220" fill="none">
+      <path d="M90 120 C50 90, 20 55, 18 18 C55 20, 90 50, 120 90 Z" fill="#FBE6E8" stroke="#C98A92" stroke-width="1.5"/>
+      <path d="M100 110 C125 65, 155 40, 188 42 C175 78, 150 105, 110 125 Z" fill="#FFFDFB" stroke="#C98A92" stroke-width="1.5"/>
+      <path d="M95 125 C120 145, 132 180, 122 208 C92 190, 78 160, 82 125 Z" fill="#F5D7DC" stroke="#C98A92" stroke-width="1.5"/>
+      <path d="M88 118 C48 130, 18 148, 8 175 C40 175, 72 158, 94 128 Z" fill="#FFF8F5" stroke="#C98A92" stroke-width="1.5"/>
+      <circle cx="96" cy="116" r="7" fill="#D4AF7A"/>
+    </svg>
+    <svg class="lily-corner lily-br" viewBox="0 0 220 220" fill="none">
+      <path d="M90 120 C50 90, 20 55, 18 18 C55 20, 90 50, 120 90 Z" fill="#FBE6E8" stroke="#C98A92" stroke-width="1.5"/>
+      <path d="M100 110 C125 65, 155 40, 188 42 C175 78, 150 105, 110 125 Z" fill="#FFFDFB" stroke="#C98A92" stroke-width="1.5"/>
+      <path d="M95 125 C120 145, 132 180, 122 208 C92 190, 78 160, 82 125 Z" fill="#F5D7DC" stroke="#C98A92" stroke-width="1.5"/>
+      <path d="M88 118 C48 130, 18 148, 8 175 C40 175, 72 158, 94 128 Z" fill="#FFF8F5" stroke="#C98A92" stroke-width="1.5"/>
+      <circle cx="96" cy="116" r="7" fill="#D4AF7A"/>
+    </svg>
+    <div class="feelings-inner">
+      <div class="scatter-collage">
+        <div class="sc-img"><img src="images/emi-10.webp" alt="Emi 1" loading="lazy" /></div>
+        <div class="sc-img"><img src="images/emi-25.webp" alt="Emi 2" loading="lazy" /></div>
+        <div class="sc-img"><img src="images/emi-09.webp" alt="Emi 3" loading="lazy" /></div>
+        <div class="sc-img"><img src="images/emi-63.webp" alt="Emi 4" loading="lazy" /></div>
+        <div class="sc-img"><img src="images/emi-16.webp" alt="Emi 5" loading="lazy" /></div>
+        <div class="sc-img"><img src="images/emi-14.webp" alt="Emi 6" loading="lazy" /></div>
+        <div class="sc-img"><img src="images/emi-64.webp" alt="Emi 7" loading="lazy" /></div>
+        <div class="sc-img"><img src="images/emi-81.webp" alt="Emi 8" loading="lazy" /></div>
+        <div class="sc-img"><img src="images/emi-46.webp" alt="Emi 9" loading="lazy" /></div>
+      </div>
+      <div class="feelings-text">
+        <div class="feelings-kicker">Quiet Feelings • Timeless Bond</div>
+        <h2 class="feelings-title">Some Souls Stay Warm Forever</h2>
+        <div class="feelings-body">
+          <p>There are a few rare people in life who do not need to be around every single day to leave a lasting mark on your heart. You have always been that person for me. Long before we ever called each other friends, I admired the way you stood tall, spoke honestly, and never let the world tell you what you could or could not be.</p>
+          <p>Even as time moved on and our paths grew quieter, the warmth of our college days, your effortless smile, and the comfort of knowing I could talk to you without fear of judgment never really faded.</p>
+        </div>
+        <div class="feelings-sign">— Always wishing you peace &amp; joy</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="crimson-section" id="crimson">
+    <svg class="crimson-floral left" viewBox="0 0 180 320" fill="none"><circle cx="70" cy="70" r="36" fill="#9E1B32"/><circle cx="110" cy="95" r="24" fill="#D4AF7A"/><circle cx="65" cy="185" r="32" fill="#B5223D"/><circle cx="95" cy="240" r="22" fill="#D4AF7A"/></svg>
+    <svg class="crimson-floral right" viewBox="0 0 180 320" fill="none"><circle cx="70" cy="70" r="36" fill="#9E1B32"/><circle cx="110" cy="95" r="24" fill="#D4AF7A"/><circle cx="65" cy="185" r="32" fill="#B5223D"/><circle cx="95" cy="240" r="22" fill="#D4AF7A"/></svg>
+    <div class="crimson-inner">
+      <div class="sec-head">
+        <div class="sec-kicker">Part 02 • Crimson &amp; Gold</div>
+        <h2 class="sec-title">Royal Grace in Red &amp; Maroon</h2>
+        <p class="sec-sub">Festive sarees, bold crimson, and timeless warmth—framed in gold to honor the fearless spirit I have admired ever since Class 2.</p>
+      </div>
+      <div class="crimson-row">
+        <div class="gold-frame"><img src="images/emi-24.webp" alt="Emi in Red Saree" loading="lazy" /></div>
+        <div class="crimson-copy"><div class="crimson-num">01 • Fearless Crimson</div><h3>Bold Without Ever Trying</h3><p>Even as a kid back in Class 2, you never backed down or cared about outdated rules. Seeing you carry that same calm confidence in deep crimson reminds me why you always stood out.</p></div>
+      </div>
+      <div class="crimson-row reverse">
+        <div class="gold-frame"><img src="images/emi-44.webp" alt="Emi in Red and White" loading="lazy" /></div>
+        <div class="crimson-copy"><div class="crimson-num">02 • Classic Elegance</div><h3>Tradition With a Warm Heart</h3><p>There is something timeless about red and white—just like the honesty you bring into every conversation, listening without judgment and gently guiding me whenever I was wrong.</p></div>
+      </div>
+      <div class="crimson-row">
+        <div class="gold-frame"><img src="images/emi-54.webp" alt="Emi on Balcony in Maroon" loading="lazy" /></div>
+        <div class="crimson-copy"><div class="crimson-num">03 • Poetic Evenings</div><h3>Quiet Glow in Maroon</h3><p>Some memories do not need loud celebrations to stay unforgettable. Whenever I think of our college days, it is quiet moments like this and the warmth of your smile that come back first.</p></div>
+      </div>
+      <div class="crimson-row reverse">
+        <div class="gold-frame"><img src="images/emi-59.webp" alt="Emi Festive Red" loading="lazy" /></div>
+        <div class="crimson-copy"><div class="crimson-num">04 • Pure Celebration</div><h3>May Joy Always Find You</h3><p>Every festive frame feels brighter with your laughter in it. May life always surround you with peace, love, and reasons to smile just like this.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 3: ROYAL BLUE & NAVY SECTION (Horizontal Staggered Rounded Cards) -->
+  <section class="navy-section" id="navy">
+    <svg class="navy-wave top" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,40 C300,120 900,-20 1200,60 L1200,0 L0,0 Z" fill="#D4AF7A"/></svg>
+    <svg class="navy-wave bottom" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,40 C300,120 900,-20 1200,60 L1200,0 L0,0 Z" fill="#D4AF7A"/></svg>
+
+    <div class="navy-inner">
+      <div class="sec-head">
+        <div class="sec-kicker">Part 03 • Royal Blue &amp; Gold</div>
+        <h2 class="sec-title">Calm Waves &amp; Open Skies</h2>
+        <p class="sec-sub">Sea breezes, quiet rivers, boat rides, and deep blue hues—arranged horizontally in staggered rounded frames echoing the flow of water.</p>
+      </div>
+
+      <div class="stagger-horizontal">
+        <div class="wave-card">
+          <img src="images/emi-03.webp" alt="Emi Blue Skies" loading="lazy" />
+          <div class="wave-cap"><strong>Open Skies</strong><span>Full of quiet hope</span></div>
+        </div>
+        <div class="wave-card">
+          <img src="images/emi-20.webp" alt="Emi by the Shore" loading="lazy" />
+          <div class="wave-cap"><strong>By the Shore</strong><span>Where time slows down</span></div>
+        </div>
+        <div class="wave-card">
+          <img src="images/emi-45.webp" alt="Emi on Boat" loading="lazy" />
+          <div class="wave-cap"><strong>Drifting Calm</strong><span>Peaceful river breeze</span></div>
+        </div>
+        <div class="wave-card">
+          <img src="images/emi-53.webp" alt="Emi Still Lake" loading="lazy" />
+          <div class="wave-cap"><strong>Still Waters</strong><span>Timeless serenity</span></div>
+        </div>
+        <div class="wave-card">
+          <img src="images/emi-66.webp" alt="Emi Seaside" loading="lazy" />
+          <div class="wave-cap"><strong>Ocean Breeze</strong><span>Effortless grace</span></div>
+        </div>
+        <div class="wave-card">
+          <img src="images/emi-73.webp" alt="Emi Sky & Sea" loading="lazy" />
+          <div class="wave-cap"><strong>Sky &amp; Sea</strong><span>Always shining</span></div>
+        </div>
+      </div>
+
+      <p class="navy-quote">
+        “Just like the ocean meets the horizon quietly, the calmest friendships leave the deepest, most lasting peace inside our memories.”
+      </p>
+    </div>
+  </section>
+
+
+  <section class="lavender-section" id="lavender">
+    <div class="lavender-inner">
+      <div class="section-head">
+        <div class="section-kicker lavender-kicker">Chapter 04 • Soft Floral Elegance</div>
+        <h2 class="section-title" style="color:#FBF7FF;">Lavender &amp; Purple</h2>
+        <p class="section-sub" style="color:rgba(246,241,250,0.82);">Quiet blooms, soft lavender hues, and the gentle grace that turns ordinary moments into poetry.</p>
+      </div>
+
+      <div class="lavender-arc-layout">
+        <div class="lav-title-arc">
+          <span class="script">Poetic in</span>
+          <h3>Lavender</h3>
+          <div class="date">29 DECEMBER</div>
+        </div>
+
+        <div class="lav-photos-fan">
+          <div class="lav-photo-item">
+            <img src="images/emi-12.webp" alt="Emi in Lavender Light" />
+          </div>
+          <div class="lav-photo-item">
+            <img src="images/emi-31.webp" alt="Emi Soft Portrait" />
+          </div>
+          <div class="lav-photo-item">
+            <img src="images/emi-57.webp" alt="Emi Floral Grace" />
+          </div>
+        </div>
+      </div>
+
+      <div class="lavender-captions">
+        <div class="lav-cap-card">
+          <div class="num">Frame 01</div>
+          <h4>Soft as Dusk</h4>
+          <p>“Like lavender swaying in a gentle evening breeze—calm, effortless, and impossible to forget.”</p>
+        </div>
+        <div class="lav-cap-card">
+          <div class="num">Frame 02</div>
+          <h4>Poetry in Purple</h4>
+          <p>“Some colors do not ask for attention; they simply linger softly in memory long after the moment passes.”</p>
+        </div>
+        <div class="lav-cap-card">
+          <div class="num">Frame 03</div>
+          <h4>Floral Grace</h4>
+          <p>“A quiet kind of beauty—warm at heart, radiant in smile, and endlessly kind in every chapter.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sunshine-section" id="sunshine">
+    <div class="sunshine-inner">
+      <div class="sun-head">
+        <div class="sun-kicker">Chapter 05 • Mustard Fields &amp; Open Meadows</div>
+        <h2 class="sun-title">Sunshine Gold &amp;<span class="highlight">Green Fields</span></h2>
+        <div class="sun-stars">• • • • • • • • • •</div>
+      </div>
+
+      <div class="sun-stagger-grid">
+        <div class="sun-card">
+          <img src="images/emi-06.webp" alt="Emi in Mustard Gold Fields" />
+          <div class="sun-cap">
+            <strong>Golden Afternoon</strong>
+            <span>“Warm sunlight, bright yellow blooms, and a smile that outshines the entire field.”</span>
+          </div>
+        </div>
+        <div class="sun-card">
+          <img src="images/emi-22.webp" alt="Emi in Open Nature" />
+          <div class="sun-cap">
+            <strong>Meadow Breeze</strong>
+            <span>“Surrounded by green leaves and quiet peace—the kind of day you wish would never end.”</span>
+          </div>
+        </div>
+        <div class="sun-card">
+          <img src="images/emi-38.webp" alt="Emi Mustard Field Portrait" />
+          <div class="sun-cap">
+            <strong>Wildflower Spirit</strong>
+            <span>“Fearless, natural, and glowing with effortless warmth in every season.”</span>
+          </div>
+        </div>
+        <div class="sun-card">
+          <img src="images/emi-71.webp" alt="Emi Sunshine Moment" />
+          <div class="sun-cap">
+            <strong>Pure Sunshine</strong>
+            <span>“Your laughter feels just like winter sunlight—soft, comforting, and always welcome.”</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="sun-footer-quote">
+        “Having known someone as fearless, warm, and kind as you makes the world feel a little brighter. May your days always bloom like golden fields under a gentle sky.”
+      </p>
+    </div>
+  </section>
+
+
+  <!-- PART 6: BLUSH PINK & MAGENTA -->
+  <section class="blush-section" id="blush">
+    <div class="blush-inner">
+      <div class="section-head">
+        <div class="section-kicker" style="color:#9E2C5A;">Chapter 06 • Joy &amp; Celebrations</div>
+        <h2 class="section-title" style="color:#5B1531;">Blush Pink &amp; Magenta</h2>
+        <p class="section-sub" style="color:#70334C;">Bright smiles, festive moments, and the unmistakable warmth you carry into every celebration.</p>
+      </div>
+      <div class="blush-grid">
+        <div class="blush-polaroid">
+          <img src="images/emi-08.webp" alt="Emi in Blush Pink" />
+          <div class="cap"><strong>Sweetest Smile</strong><span>“A laugh that lights up the whole room effortlessly.”</span></div>
+        </div>
+        <div class="blush-polaroid">
+          <img src="images/emi-27.webp" alt="Emi Festive Celebration" />
+          <div class="cap"><strong>Festive Glow</strong><span>“Every celebration feels warmer when you are smiling.”</span></div>
+        </div>
+        <div class="blush-polaroid">
+          <img src="images/emi-42.webp" alt="Emi Candid Joy" />
+          <div class="cap"><strong>Pure Candid</strong><span>“Unfiltered happiness, just the way you deserve.”</span></div>
+        </div>
+        <div class="blush-polaroid">
+          <img src="images/emi-61.webp" alt="Emi in Magenta" />
+          <div class="cap"><strong>Rose &amp; Grace</strong><span>“Kind at heart, bold in spirit, timeless in memory.”</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 7: SAGE GREEN & TIMELESS MONOCHROME -->
+  <section class="sage-section" id="sage">
+    <div class="sage-inner">
+      <div class="section-head">
+        <div class="section-kicker" style="color:#526C4F;">Chapter 07 • Calm &amp; Timeless</div>
+        <h2 class="section-title" style="color:#263525;">Sage Green &amp; Monochrome</h2>
+        <p class="section-sub" style="color:#4C5B4A;">Quiet elegance, soft greens, and classic black-and-white frames that never go out of style.</p>
+      </div>
+      <div class="sage-grid">
+        <div class="sage-card">
+          <img src="images/emi-11.webp" alt="Emi in Sage Green" />
+          <div class="sage-cap"><strong>Quiet Peace</strong><span>“Calm like morning leaves after rain.”</span></div>
+        </div>
+        <div class="sage-card mono">
+          <img src="images/emi-29.webp" alt="Emi Classic Monochrome" />
+          <div class="sage-cap"><strong>Timeless B&amp;W</strong><span>“No color needed when the grace speaks for itself.”</span></div>
+        </div>
+        <div class="sage-card">
+          <img src="images/emi-48.webp" alt="Emi Soft Ivory & Green" />
+          <div class="sage-cap"><strong>Gentle Strength</strong><span>“Always steady, always true to yourself.”</span></div>
+        </div>
+        <div class="sage-card mono">
+          <img src="images/emi-65.webp" alt="Emi Black and White Portrait" />
+          <div class="sage-cap"><strong>Forever Classic</strong><span>“A frame that stays beautiful through every year.”</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 8: FINAL BIRTHDAY LETTER & 15-PHOTO COLLAGE -->
+  <section class="finale-section" id="letter">
+    <div class="finale-inner">
+      <div class="section-head">
+        <div class="section-kicker" style="color:#D4AF7A;">Chapter 08 • From the Heart</div>
+        <h2 class="section-title" style="color:#FBF6EC;">A Letter for 29 December</h2>
+      </div>
+
+      <article class="letter-box">
+        <p>Happy Birthday, Emi.</p>
+        <p>I have never been very good at putting what I feel into words, especially as someone who keeps most thoughts quiet. Still, today—29 December—feels like the one day I should try to say everything that has stayed with me for years.</p>
+        <p>Whenever I think back to where our story started, I still smile. Class 2—when we bumped into each other, you fell down, I hit the window, and we somehow ended up arguing over something neither of us probably remembers anymore. You did not even know my name back then, yet I already knew yours. Even as kids, I admired how fearless and strong-willed you were. You never backed down, never cared about outdated ideas of what a girl or boy should or should not do—you simply did what you felt was right. That part of you always stood out to me.</p>
+        <p>I never imagined back then that years later, in Class 10, we would slowly start talking and actually become friends. Maybe our friendship never reached the closeness it could have, because whenever you entered a relationship, I chose to step back a little. I always thought about how I would feel as a boyfriend if my partner were too close to another guy, so I kept my distance out of respect. Even with that distance, whatever bond we shared means more to me than you probably know. You are the only girl I could ever talk to completely openly, knowing you would never judge me—and knowing that if I ever said or did something wrong, you would gently guide me back.</p>
+        <p>College was easily the chapter I miss the most. That was when we were closest—so close that some classmates even thought we were dating, and a few got jealous because you gave me more attention than anyone else. What stayed with me most was never the noise around us, though. It was your smile—truly one of the warmest, most genuine smiles I have ever seen—and the kindness you carried inside.</p>
+        <p>I still remember the last time we met, back in 2023. It feels like such a long time ago now, and I genuinely miss those days. Sometimes, in the quiet corners of my mind, I used to wish for the simple best-friend things: you telling me how your whole day went, or sending me a bunch of random pictures—silly ones, dressed-up ones—asking, "Dost, tell me which ones look good enough to upload." People exchange gifts on birthdays, but I never needed anything like that. Having you as my friend has always been the gift itself; even an occasional picture or update was more than enough to make me happy.</p>
+        <p>Now life has moved forward into a beautiful new chapter for you, and you are married. Out of complete respect for your life and happiness, I no longer hold onto those old wishes—just as I always believed in respecting the space of someone's heart and relationship. What will never change, though, is my prayer for you.</p>
+        <p>This is just the story of an introvert who was lucky enough to have an extrovert like you walk into his life. I hope you achieve everything you dream of, stay surrounded by peace, love, and laughter, and keep that same fearless, kind heart forever. And if fate ever allows, I hope our paths cross again someday.</p>
+        <p>Happy Birthday once again, my friend. May life always be gentle and wonderful to you.</p>
+      </article>
+
+      <div class="final-collage-head">
+        <h3>Forever in Warm Memories</h3>
+        <p>Every smile, every season, every chapter—kept gently without cropping a single moment.</p>
+      </div>
+
+      <div class="final-mosaic-grid">
+        <img src="images/emi-01.webp" alt="Emi Memory 01" />
+        <img src="images/emi-04.webp" alt="Emi Memory 04" />
+        <img src="images/emi-05.webp" alt="Emi Memory 05" />
+        <img src="images/emi-07.webp" alt="Emi Memory 07" />
+        <img src="images/emi-13.webp" alt="Emi Memory 13" />
+        <img src="images/emi-18.webp" alt="Emi Memory 18" />
+        <img src="images/emi-21.webp" alt="Emi Memory 21" />
+        <img src="images/emi-26.webp" alt="Emi Memory 26" />
+        <img src="images/emi-32.webp" alt="Emi Memory 32" />
+        <img src="images/emi-36.webp" alt="Emi Memory 36" />
+        <img src="images/emi-40.webp" alt="Emi Memory 40" />
+        <img src="images/emi-47.webp" alt="Emi Memory 47" />
+        <img src="images/emi-50.webp" alt="Emi Memory 50" />
+        <img src="images/emi-56.webp" alt="Emi Memory 56" />
+        <img src="images/emi-62.webp" alt="Emi Memory 62" />
+      </div>
+
+      <div class="wish-cta-wrap">
+        <button class="wish-btn" id="confettiBtn" type="button">Send a Birthday Wish ✨</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="Full view" /></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    menuToggle.addEventListener("click", () => mobileDrawer.classList.toggle("open"));
+    mobileDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileDrawer.classList.remove("open")));
+
+    const bgm = document.getElementById("bgm");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicLabel = document.getElementById("musicLabel");
+    let playing = false;
+    musicBtn.addEventListener("click", () => {
+      if (!playing) {
+        bgm.play().then(() => { playing = true; musicBtn.classList.add("playing"); musicLabel.textContent = "Pause"; })
+          .catch(() => { musicLabel.textContent = "Add bgm.mp3"; });
+      } else { bgm.pause(); playing = false; musicBtn.classList.remove("playing"); musicLabel.textContent = "Music"; }
+    });
+
+    const canvas = document.getElementById("heroParticles");
+    const ctx = canvas.getContext("2d");
+    let w, h, dots;
+    function init() {
+      w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight;
+      dots = Array.from({ length: 34 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 1,
+        vy: Math.random() * 0.35 + 0.12, vx: (Math.random() - 0.5) * 0.2, o: Math.random() * 0.6 + 0.25
+      }));
+    }
+    function loop() {
+      ctx.clearRect(0, 0, w, h);
+      dots.forEach(d => {
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 223, 182, ${d.o})`; ctx.fill();
+        d.y -= d.vy; d.x += d.vx;
+        if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+      });
+      requestAnimationFrame(loop);
+    }
+    window.addEventListener("resize", init);
+    init(); loop();
+
+    // Full-screen Lightbox for every photo on the page
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    document.querySelectorAll("img").forEach(img => {
+      if (img.id === "lightboxImg") return;
+      img.style.cursor = "zoom-in";
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lightbox.classList.remove("open"); });
+
+    // Confetti Burst Button
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let pieces = [];
+    function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeConfetti);
+    resizeConfetti();
+    function launchConfetti() {
+      const colors = ["#D4AF7A", "#F3DFB6", "#E57399", "#9B72CF", "#7FA87C", "#FFFFFF"];
+      for (let i = 0; i < 160; i++) {
+        pieces.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight * 0.65,
+          vx: (Math.random() - 0.5) * 16,
+          vy: (Math.random() - 1.15) * 14,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12
+        });
+      }
+      requestAnimationFrame(stepConfetti);
+    }
+    function stepConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vrot;
+        cCtx.save(); cCtx.translate(p.x, p.y); cCtx.rotate(p.rot * Math.PI / 180);
+        cCtx.fillStyle = p.color; cCtx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.6);
+        cCtx.restore();
+      });
+      pieces = pieces.filter(p => p.y < window.innerHeight + 40);
+      if (pieces.length) requestAnimationFrame(stepConfetti);
+    }
+    const confettiBtn = document.getElementById("confettiBtn");
+    if (confettiBtn) confettiBtn.addEventListener("click", launchConfetti);
+
+  </script>
+</body>
+</html>
