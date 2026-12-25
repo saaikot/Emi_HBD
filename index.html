@@ -728,6 +728,107 @@
       .sage-card:nth-child(even) { transform: none; margin-top: 0; }
     }
 
+
+    /* ===== MOBILE COLLAGE PRESERVATION (Keep PC collage magic on phones!) ===== */
+    @media (max-width: 768px) {
+      /* Step 3 Calendar & Arc: keep 2-col tilted photos */
+      .arc-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 6px; }
+      .arc-photo img { height: 150px; }
+
+      /* Step 4 Feelings: keep 3-col tilted scattered collage */
+      .scatter-collage { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .sc-img { height: 112px; }
+
+      /* Part 3 Navy: 2-col staggered wave cards */
+      .stagger-horizontal { flex-wrap: wrap; justify-content: center; gap: 14px 12px; padding: 28px 6px 36px; }
+      .wave-card { flex: 0 0 calc(48% - 6px); max-width: none; min-width: 0; margin-left: 0; border-radius: 20px; }
+      .wave-card:nth-child(odd) { transform: translateY(-12px); }
+      .wave-card:nth-child(even) { transform: translateY(12px); }
+      .wave-card img { height: 195px; }
+
+      /* Part 4 Lavender: keep 3-photo tilted fan side-by-side */
+      .lav-photos-fan { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+      .lav-photo-item:nth-child(1) { transform: translateY(-10px) rotate(-2deg) !important; }
+      .lav-photo-item:nth-child(2) { transform: translateY(8px) !important; }
+      .lav-photo-item:nth-child(3) { transform: translateY(-10px) rotate(2deg) !important; }
+
+      /* Part 5 Sunshine: keep 2-col staggered interlocking grid */
+      .sun-stagger-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 12px !important; }
+      .sun-card:nth-child(2) { margin-top: 22px !important; }
+      .sun-card:nth-child(3) { margin-top: -10px !important; }
+      .sun-card:nth-child(4) { margin-top: 16px !important; }
+
+      /* Part 6 Blush: keep 2-col tilted Polaroids */
+      .blush-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; }
+      .blush-polaroid { padding: 8px 8px 12px; }
+      .blush-polaroid:nth-child(odd) { transform: rotate(-2deg) !important; }
+      .blush-polaroid:nth-child(even) { transform: rotate(2deg) translateY(12px) !important; }
+
+      /* Part 7 Sage: keep 2-col staggered layout */
+      .sage-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 14px !important; }
+      .sage-card:nth-child(even) { margin-top: 18px !important; }
+
+      /* Part 8 Final 15-photo Mosaic: 3 crisp columns on phone */
+      .final-mosaic-grid { columns: 3 95px !important; column-gap: 8px !important; }
+      .final-mosaic-grid img { margin-bottom: 8px !important; border-radius: 7px !important; }
+    }
+
+
+    /* ===== SCREENSHOT-VERIFIED RESPONSIVE FIXES (Parts 2, 3, 4) ===== */
+    .gold-frame img {
+      height: auto !important;
+      object-fit: contain !important;
+      object-position: center top !important;
+      max-height: none !important;
+    }
+    .wave-card img {
+      object-position: center top !important;
+    }
+    @media (max-width: 900px) {
+      /* Part 2: Keep gold frame full photo with zero cropped heads */
+      .crimson-row, .crimson-row.reverse { gap: 22px; margin-bottom: 42px; }
+      .gold-frame img { height: auto !important; width: 100% !important; object-fit: contain !important; }
+
+      /* Part 3: Keep staggered wave effect in 3x2 grid on tablet/phone */
+      .stagger-horizontal {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 12px 10px !important;
+        padding: 32px 6px 36px !important;
+        overflow: visible !important;
+      }
+      .wave-card {
+        flex: none !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        border-radius: 18px !important;
+      }
+      .wave-card:nth-child(odd) { transform: translateY(-12px) !important; }
+      .wave-card:nth-child(even) { transform: translateY(12px) !important; }
+      .wave-card img { height: auto !important; aspect-ratio: 3 / 4; object-fit: cover !important; object-position: center top !important; }
+
+      /* Part 4: Keep 3-photo tilted fan AND 3 caption cards side-by-side just like PC */
+      .lavender-arc-layout { grid-template-columns: 1fr !important; gap: 24px !important; }
+      .lav-photos-fan {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+      .lav-photo-item:nth-child(1) { transform: translateY(-10px) rotate(-2deg) !important; }
+      .lav-photo-item:nth-child(2) { transform: translateY(10px) !important; }
+      .lav-photo-item:nth-child(3) { transform: translateY(-10px) rotate(2deg) !important; }
+      .lavender-captions {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+      .lav-cap-card { padding: 12px 10px !important; }
+      .lav-cap-card h4 { font-size: 0.92rem !important; }
+      .lav-cap-card p { font-size: 0.86rem !important; line-height: 1.4 !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -756,7 +857,7 @@
     <a href="#hero">Home</a><a href="#calendar">29 December</a><a href="#feelings">Memories</a><a href="#crimson">Crimson &amp; Gold</a><a href="#navy">Royal Blue &amp; Navy</a><a href="#lavender">Lavender &amp; Purple</a><a href="#sunshine">Sunshine &amp; Fields</a><a href="#blush">Blush Pink</a><a href="#sage">Sage &amp; Mono</a><a href="#letter">Birthday Letter</a>
   </div>
 
-  <audio id="bgm" loop preload="none"><source src="assets/bgm.mp3" type="audio/mpeg" /></audio>
+  <audio id="bgm" loop preload="none"><source src="music/bgm.mp3" type="audio/mpeg" /></audio>
 
   <header class="hero" id="hero">
     <div class="hero-right-photo"><img src="images/emi-84.webp" alt="Emi Birthday Portrait" /></div>
